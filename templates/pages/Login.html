@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peanech.com - Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous">
+    <style>
+      :root {
+        --primary: #2563eb;
+        --primary-dark: #1d4ed8;
+        --secondary: #059669;
+        --light: #f8fafc;
+        --dark: #1e293b;
+        --gray: #64748b;
+        --light-gray: #e2e8f0;
+        --border: #e2e8f0;
+        --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Inter', sans-serif;
+        color: var(--dark);
+        background-color: var(--light);
+        line-height: 1.6;
+        min-height: 100vh;
+    }
+
+    .container {
+        width: 100%;
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 0 1.5rem;
+    }
+
+    /* Header & Navigation */
+    header {
+        background-color: white;
+        box-shadow: var(--shadow);
+        position: sticky;
+        top: 0;
+        z-index: 50;
+    }
+
+    .top-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.75rem 1.5rem;
+        background-color: var(--primary);
+        color: white;
+        font-size: 0.875rem;
+    }
+
+    .top-bar .left {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+    }
+
+    .top-bar .right {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+    }
+
+    .top-bar a {
+        color: white;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .main-nav {
+        padding: 1rem 0;
+    }
+
+    .nav-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .logo {
+        font-size: 1.875rem;
+        font-weight: 700;
+        color: var(--primary);
+        text-decoration: none;
+    }
+
+    .logo span {
+        color: var(--secondary);
+    }
+
+    .nav-links {
+        display: flex;
+        gap: 2rem;
+    }
+
+    .nav-links a {
+        text-decoration: none;
+        color: var(--dark);
+        font-weight: 500;
+        font-size: 1rem;
+        transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+        color: var(--primary);
+    }
+
+    .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .btn {
+        display: inline-block;
+        padding: 0.625rem 1.25rem;
+        border-radius: 0.375rem;
+        font-weight: 500;
+        text-decoration: none;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.2s;
+        border: none;
+        font-size: 0.875rem;
+    }
+
+    .btn-primary {
+        background-color: var(--primary);
+        color: white;
+    }
+
+    .btn-primary:hover {
+        background-color: var(--primary-dark);
+    }
+
+    .btn-outline {
+        background-color: transparent;
+        color: var(--primary);
+        border: 1px solid var(--primary);
+    }
+
+    .btn-outline:hover {
+        background-color: rgba(37, 99, 235, 0.1);
+    }
+
+    .mobile-menu-btn {
+        display: none;
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        color: var(--dark);
+        cursor: pointer;
+    }
+
+    /* Hero Search Section */
+    .hero {
+        background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://placehold.co/1600x600/2563eb/ffffff?text=Phnom+Penh+Skyline') no-repeat center center/cover;
+        color: white;
+        padding: 4rem 0;
+        text-align: center;
+    }
+
+    .hero h1 {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+
+    .hero p {
+        font-size: 1.125rem;
+        margin-bottom: 2rem;
+        max-width: 700px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .search-container {
+        background: white;
+        border-radius: 0.75rem;
+        padding: 1.5rem;
+        max-width: 1200px;
+        margin: 0 auto;
+        box-shadow: var(--shadow-lg);
+    }
+
+    .search-form {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1fr auto;
+        gap: 1rem;
+    }
+
+    .search-input {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        border: 1px solid var(--border);
+        border-radius: 0.375rem;
+        font-size: 1rem;
+    }
+
+    .search-select {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        border: 1px solid var(--border);
+        border-radius: 0.375rem;
+        font-size: 1rem;
+        background-color: white;
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236B7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+        background-position: right 1rem center;
+        background-repeat: no-repeat;
+        background-size: 1.5em 1.5em;
+        padding-right: 2.5rem;
+    }
+
+    .search-btn {
+        background-color: var(--primary);
+        color: white;
+        border: none;
+        padding: 0.75rem 1.5rem;
+        border-radius: 0.375rem;
+        font-weight: 600;
+        cursor: pointer;
+        font-size: 1rem;
+        transition: background-color 0.2s;
+    }
+
+    .search-btn:hover {
+        background-color: var(--primary-dark);
+    }
+
+    /* Section Styling */
+    .section {
+        padding: 4rem 0;
+    }
+
+    .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2.5rem;
+    }
+
+    .section-header h2 {
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--dark);
+    }
+
+    .section-header p {
+        color: var(--gray);
+        margin-bottom: 0.5rem;
+    }
+
+    .view-all {
+        color: var(--primary);
+        font-weight: 500;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    
+    /* Login Form */
+    .login-container {
+        max-width: 450px;
+        margin: 3rem auto;
+        background-color: white;
+        border-radius: 0.75rem;
+        box-shadow: var(--shadow-lg);
+        overflow: hidden;
+    }
+    
+    .login-header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .header-title {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+  }
+  
+  .header-subtitle {
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 0.875rem;
+  }
+  
+  .login-body {
+      padding: 2rem;
+  }
+  
+  .social-login {
+      margin-bottom: 1.5rem;
+  }
+  
+  .social-title {
+      text-align: center;
+      color: var(--gray);
+      font-size: 0.875rem;
+      position: relative;
+      margin: 1.5rem 0;
+  }
+  
+  .social-title::before,
+  .social-title::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      width: 45%;
+      height: 1px;
+      background-color: var(--border);
+  }
+  
+  .social-title::before {
+      left: 0;
+  }
+  
+  .social-title::after {
+      right: 0;
+  }
+  
+  .social-buttons {
+      display: flex;
+      gap: 1rem;
+  }
+  
+  .social-btn {
+      flex: 1;
+      padding: 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      background-color: white;
+      color: var(--dark);
+      font-weight: 500;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+  }
+  
+  .social-btn:hover {
+      background-color: var(--light-gray);
+      transform: translateY(-1px);
+  }
+  
+  .google-btn {
+      border-color: #dadce0;
+  }
+  
+  .google-btn:hover {
+      border-color: #c6c6c6;
+  }
+  
+  .facebook-btn {
+      border-color: #1877f2;
+      color: #1877f2;
+  }
+  
+  .facebook-btn:hover {
+      border-color: #166fe5;
+  }
+  
+  .form-group {
+      margin-bottom: 1.25rem;
+  }
+  
+  .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+      color: var(--dark);
+      font-size: 0.875rem;
+  }
+  
+  .input-control {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      font-size: 0.875rem;
+      transition: border-color 0.2s;
+  }
+  
+  .input-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+  }
+  
+  .password-toggle {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--gray);
+      cursor: pointer;
+      font-size: 0.875rem;
+  }
+  
+  .password-wrapper {
+      position: relative;
+  }
+  
+  .remember-forgot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 1rem 0 1.5rem;
+      font-size: 0.875rem;
+  }
+  
+  .remember-me {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--gray);
+  }
+  
+  .remember-me input {
+      cursor: pointer;
+  }
+  
+  .forgot-password {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 500;
+  }
+  
+  .forgot-password:hover {
+      text-decoration: underline;
+  }
+  
+  .login-btn {
+      width: 100%;
+      padding: 0.75rem;
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 0.5rem;
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: background-color 0.2s;
+  }
+  
+  .login-btn:hover {
+      background-color: var(--primary-dark);
+  }
+  
+  .register-link {
+      text-align: center;
+      margin-top: 1.5rem;
+      font-size: 0.875rem;
+      color: var(--gray);
+  }
+  
+  .register-link a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 500;
+  }
+  
+  .register-link a:hover {
+      text-decoration: underline;
+  }
+     
+  /* Footer */
+  footer {
+      background-color: var(--dark);
+      color: white;
+      padding: 4rem 0 2rem;
+  }
+
+  .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      margin-bottom: 3rem;
+  }
+
+  .footer-column h3 {
+      font-size: 1.125rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+      padding-bottom: 0.5rem;
+  }
+
+  .footer-column h3::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 50px;
+      height: 2px;
+      background-color: var(--primary);
+  }
+
+  .footer-links {
+      list-style: none;
+  }
+
+  .footer-links li {
+      margin-bottom: 0.75rem;
+  }
+
+  .footer-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      transition: color 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+  }
+
+  .footer-links a:hover {
+      color: white;
+  }
+
+  .social-links {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1rem;
+  }
+
+  .social-links a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.1);
+      color: white;
+      transition: background-color 0.2s;
+  }
+
+  .social-links a:hover {
+      background-color: var(--primary);
+  }
+
+  .footer-bottom {
+      text-align: center;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      color: #94a3b8;
+      font-size: 0.875rem;
+  }
+
+  /* Responsive Design */
+  @media (max-width: 1024px) {
+      .search-form {
+          grid-template-columns: 1fr 1fr 1fr auto;
+      }
+  }
+
+  @media (max-width: 768px) {
+      .mobile-menu-btn {
+          display: block;
+      }
+
+      .nav-links,
+      .nav-actions {
+          display: none;
+          position: absolute;
+          top: 100%;
+          left: 0;
+          right: 0;
+          background-color: white;
+          flex-direction: column;
+          box-shadow: var(--shadow);
+          padding: 1rem;
+          gap: 1rem;
+      }
+
+      .nav-links.show,
+      .nav-actions.show {
+          display: flex;
+      }
+
+      .search-form {
+          grid-template-columns: 1fr 1fr;
+          gap: 1rem;
+      }
+
+      .search-form>div:nth-child(3) {
+          grid-column: 1 / 3;
+      }
+
+      .search-form button {
+          grid-column: 1 / 3;
+      }
+
+      .section-header {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 1rem;
+      }
+
+      .hero h1 {
+          font-size: 2rem;
+      }
+
+      .section {
+          padding: 3rem 0;
+      }
+  }
+
+  @media (max-width: 640px) {
+      .top-bar {
+          flex-direction: column;
+          gap: 0.75rem;
+          text-align: center;
+      }
+
+      .hero {
+          padding: 3rem 0;
+      }
+
+      .section-header h2 {
+          font-size: 1.75rem;
+      }
+
+      .cta-content h2 {
+          font-size: 1.75rem;
+      }
+
+      .locations-grid {
+          grid-template-columns: repeat(2, 1fr);
+      }
+      
+  }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <div class="left">
+        <a href="#"><i class="fas fa-phone"></i> +855 92 800 801</a>
+        <a href="#"><i class="fas fa-envelope"></i> info@peanech.com</a>
+    </div>
+    <div class="right">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#"><i class="fab fa-telegram"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+    </div>
+</div>
+
+<!-- Header & Navigation -->
+<header>
+    <div class="main-nav">
+        <div class="container nav-container">
+            <a href="/peanech.com/pages/HomePage.html" class="logo">Peanech<span>.com</span></a>
+
+            <nav class="nav-links">
+                <a href="#">Buy</a>
+                <a href="#">Rent</a>
+                <a href="#">Commercial</a>
+                <a href="#">New Developments</a>
+                <a href="#">Agents</a>
+                <a href="#">News</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="btn btn-outline">Log In</button>
+                <button class="btn btn-primary">Sign Up</button>
+            </div>
+
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </div>
+</header>
+
+<!-- Hero Search Section -->
+<section class="hero">
+    <div class="container">
+        <h1>Find Your Dream Property in Cambodia</h1>
+        <p>Discover thousands of properties for sale and rent across Phnom Penh, Siem Reap, Sihanoukville and more
+        </p>
+
+        <div class="search-container">
+            <form class="search-form">
+                <input type="text" placeholder="Search by location, property name, or keyword..."
+                    class="search-input">
+
+                <select class="search-select">
+                    <option>All Property Types</option>
+                    <option>House</option>
+                    <option>Land</option>
+                    <option>Apartment/Condo</option>
+                    <option>Commercial</option>
+                    <option>Villa</option>
+                    <option>Townhouse</option>
+                </select>
+
+                <select class="search-select">
+                    <option>For Sale or Rent</option>
+                    <option>For Sale</option>
+                    <option>For Rent</option>
+                </select>
+
+                <select class="search-select">
+                    <option>All Locations</option>
+                    <option>Phnom Penh</option>
+                    <option>Siem Reap</option>
+                    <option>Sihanoukville</option>
+                    <option>Kep</option>
+                    <option>Kampot</option>
+                    <optgroup label="Phnom Penh Districts">
+                        <option>Chamkarmon</option>
+                        <option>Toul Kork</option>
+                        <option>7 Makara</option>
+                        <option>BKK1</option>
+                        <option>Russey Keo</option>
+                    </optgroup>
+                </select>
+
+                <button type="submit" class="search-btn">Search Properties</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- Login Form -->
+<div class="login-container">
+  <div class="login-header">
+      <h1 class="header-title">Welcome Back</h1>
+      <p class="header-subtitle">Sign in to access your account and explore properties</p>
+  </div>
+  
+  <div class="login-body">
+      <div class="social-login">
+          <div class="social-buttons">
+              <button class="social-btn google-btn">
+                  <i class="fab fa-google" style="color: #db4437;"></i>
+                  Google Login
+              </button>
+              <button class="social-btn facebook-btn">
+                  <i class="fab fa-facebook-f"></i>
+                  Facebook Login
+              </button>
+          </div>
+          
+          <div class="social-title">Or login with email</div>
+      </div>
+      
+      <form id="loginForm">
+          <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" class="input-control" placeholder="Enter your email address" required>
+          </div>
+          
+          <div class="form-group">
+              <label for="password">Password</label>
+              <div class="password-wrapper">
+                  <input type="password" id="password" class="input-control" placeholder="Enter your password" required>
+                  <span class="password-toggle" onclick="togglePassword('password')">
+                      <i class="fas fa-eye"></i>
+                  </span>
+              </div>
+          </div>
+          
+          <div class="remember-forgot">
+              <div class="remember-me">
+                  <input type="checkbox" id="remember">
+                  <label for="remember">Remember me</label>
+              </div>
+              <a href="#" class="forgot-password">Forgot Password?</a>
+          </div>
+          
+          <button type="submit" class="login-btn">Login</button>
+          
+          <div class="register-link">
+              Don't have an account? <a href="Register.html">Sign up here</a>
+          </div>
+      </form>
+  </div>
+</div> 
+
+<!-- Footer -->
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-column">
+                <h3>Peanech.com</h3>
+                <p style="color: #cbd5e1; margin-bottom: 1.5rem;">Cambodia's leading property portal connecting
+                    buyers, sellers, and renters across the country.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-telegram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-column">
+                <h3>Property</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Properties for Sale</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Properties for Rent</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> New Developments</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Commercial Properties</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Land & Plots</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>Resources</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Real Estate News</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Market Reports</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Investment Guides</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Mortgage Calculator</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Price Guides</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>Company</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Contact</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Careers</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Terms & Conditions</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Privacy Policy</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>Contact Us</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-map-marker-alt"></i> #123, Street 456, Phnom Penh</a></li>
+                    <li><a href="#"><i class="fas fa-phone"></i> +855 12 345 678</a></li>
+                    <li><a href="#"><i class="fas fa-envelope"></i> info@peanech.com</a></li>
+                    <li><a href="#"><i class="fas fa-download"></i> Download App</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2023 Peanech.com. All rights reserved. Cambodia's #1 Property Portal.</p>
+        </div>
+    </div>
+  </footer>
+
+
+    <script>
+        // Toggle password visibility
+        function togglePassword(fieldId) {
+            const passwordField = document.getElementById(fieldId);
+            const toggleIcon = passwordField.nextElementSibling.querySelector('i');
+            
+            if (passwordField.type === 'password') {
+                passwordField.type = 'text';
+                toggleIcon.classList.remove('fa-eye');
+                toggleIcon.classList.add('fa-eye-slash');
+            } else {
+                passwordField.type = 'password';
+                toggleIcon.classList.remove('fa-eye-slash');
+                toggleIcon.classList.add('fa-eye');
+            }
+        }
+        
+        // Form submission
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const remember = document.getElementById('remember').checked;
+            
+            // In a real application, you would send this data to your server
+            alert(`Login successful!\n\nEmail: ${email}\nRemember me: ${remember ? 'Yes' : 'No'}`);
+            
+            // Reset form
+            this.reset();
+        });
+        
+        // Social login buttons
+        document.querySelector('.google-btn').addEventListener('click', function() {
+            alert('Redirecting to Google authentication...');
+        });
+        
+        document.querySelector('.facebook-btn').addEventListener('click', function() {
+            alert('Redirecting to Facebook authentication...');
+        });
+    </script>
+
+  </body>
+</html>

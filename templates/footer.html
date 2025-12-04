@@ -1,0 +1,178 @@
+    </main>
+
+    <style>
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+            max-width: 1280px;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 0 1.5rem;
+        }
+
+        .footer-column h3 {
+            font-size: 1.125rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--primary);
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: color 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            transition: background-color 0.2s;
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            background-color: var(--primary);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #94a3b8;
+            font-size: 0.875rem;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding-left: 1.5rem;
+            padding-right: 1.5rem;
+        }
+    </style>
+
+    <?php $baseUrl = defined('BASE_URL') ? BASE_URL : ''; ?>
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <!-- Company Info -->
+            <div class="footer-column">
+                <h3>Peanech.com</h3>
+                <p style="color: #cbd5e1; margin-bottom: 1rem; line-height: 1.6;">
+                    Cambodia's leading real estate platform connecting buyers, sellers, and agents.
+                </p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" aria-label="Telegram"><i class="fab fa-telegram"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="<?php echo $baseUrl; ?>/"><i class="fas fa-angle-right"></i> Home</a></li>
+                    <li><a href="<?php echo $baseUrl; ?>/properties.php"><i class="fas fa-angle-right"></i> Properties</a></li>
+                    <li><a href="<?php echo $baseUrl; ?>/agents.php"><i class="fas fa-angle-right"></i> Agents</a></li>
+                    <li><a href="<?php echo $baseUrl; ?>/about.php"><i class="fas fa-angle-right"></i> About Us</a></li>
+                    <li><a href="<?php echo $baseUrl; ?>/contact.php"><i class="fas fa-angle-right"></i> Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- Services -->
+            <div class="footer-column">
+                <h3>Services</h3>
+                <ul class="footer-links">
+                    <li><a href="<?php echo $baseUrl; ?>/buy.php"><i class="fas fa-angle-right"></i> Buy Property</a></li>
+                    <li><a href="<?php echo $baseUrl; ?>/rent.php"><i class="fas fa-angle-right"></i> Rent Property</a></li>
+                    <li><a href="<?php echo $baseUrl; ?>/commercial.php"><i class="fas fa-angle-right"></i> Commercial</a></li>
+                    <li><a href="<?php echo $baseUrl; ?>/new-developments.php"><i class="fas fa-angle-right"></i> New Developments</a></li>
+                    <li><a href="#"><i class="fas fa-angle-right"></i> Property Management</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact Info -->
+            <div class="footer-column">
+                <h3>Contact Info</h3>
+                <ul class="footer-links">
+                    <li style="display: flex; align-items: start; gap: 0.5rem; color: #cbd5e1;">
+                        <i class="fas fa-map-marker-alt" style="margin-top: 0.25rem;"></i>
+                        <span>Phnom Penh, Cambodia</span>
+                    </li>
+                    <li style="display: flex; align-items: center; gap: 0.5rem; color: #cbd5e1;">
+                        <i class="fas fa-phone"></i>
+                        <a href="tel:+85592800801" style="color: #cbd5e1;">+855 92 800 801</a>
+                    </li>
+                    <li style="display: flex; align-items: center; gap: 0.5rem; color: #cbd5e1;">
+                        <i class="fas fa-envelope"></i>
+                        <a href="mailto:info@peanech.com" style="color: #cbd5e1;">info@peanech.com</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; <?php echo date('Y'); ?> Peanech.com. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript for flash messages -->
+    <script>
+        // Auto-hide flash messages
+        setTimeout(() => {
+            const messages = document.querySelectorAll('#success-message, #error-message, #errors-message');
+            messages.forEach(msg => {
+                msg.style.transition = 'opacity 0.5s';
+                msg.style.opacity = '0';
+                setTimeout(() => msg.remove(), 500);
+            });
+        }, 5000);
+    </script>
+</body>
+</html>

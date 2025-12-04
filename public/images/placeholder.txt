@@ -1,0 +1,28 @@
+# Image Assets Directory
+
+This directory contains image assets for the Peanech Estate website.
+
+## Structure:
+- Property images
+- User avatars
+- Logo and branding
+- Icons and graphics
+- Partner logos
+- Background images
+
+## Current Images:
+- Hero.png - Homepage hero section image
+- HomePage.png - Homepage screenshot/mockup
+- nav-menu.png - Navigation menu image
+
+## Image Guidelines:
+- Optimize all images for web (compress before uploading)
+- Use descriptive filenames
+- Recommended formats: JPG for photos, PNG for graphics with transparency
+- Maximum file size: 500KB for regular images, 1MB for hero images
+- Recommended dimensions:
+  * Hero images: 1920x1080px
+  * Property images: 1200x800px
+  * Thumbnails: 400x300px
+  * Avatars: 200x200px
+  * Logos: 400x200px (PNG with transparency)

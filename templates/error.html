@@ -1,0 +1,55 @@
+<!-- Error Page -->
+<section class="py-20">
+    <div class="max-w-4xl mx-auto px-4 text-center">
+        <div class="mb-8">
+            <i class="fas fa-exclamation-triangle text-6xl text-red-500 mb-4"></i>
+            <h1 class="text-6xl font-bold text-gray-900 mb-4"><?php echo $errorCode ?? '404'; ?></h1>
+            <h2 class="text-2xl font-semibold text-gray-700 mb-4">
+                <?php
+                switch ($errorCode ?? 404) {
+                    case 404:
+                        echo 'Page Not Found';
+                        break;
+                    case 403:
+                        echo 'Access Forbidden';
+                        break;
+                    case 500:
+                        echo 'Internal Server Error';
+                        break;
+                    default:
+                        echo 'Something went wrong';
+                }
+                ?>
+            </h2>
+            <p class="text-gray-600 mb-8">
+                <?php echo htmlspecialchars($errorMessage ?? 'The page you are looking for might have been removed, had its name changed, or is temporarily unavailable.'); ?>
+            </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="/" class="bg-blue-600 text-white px-6 py-3 rounded-md hover:bg-blue-700">
+                <i class="fas fa-home mr-2"></i>Go Home
+            </a>
+            <a href="/properties.php" class="bg-gray-600 text-white px-6 py-3 rounded-md hover:bg-gray-700">
+                <i class="fas fa-search mr-2"></i>Browse Properties
+            </a>
+            <button onclick="history.back()" class="bg-gray-500 text-white px-6 py-3 rounded-md hover:bg-gray-600">
+                <i class="fas fa-arrow-left mr-2"></i>Go Back
+            </button>
+        </div>
+
+        <!-- Additional help for specific errors -->
+        <?php if (($errorCode ?? 404) === 404): ?>
+            <div class="mt-12 text-left max-w-2xl mx-auto">
+                <h3 class="text-lg font-semibold mb-4">What can you do?</h3>
+                <ul class="list-disc list-inside text-gray-600 space-y-2">
+                    <li>Check if the URL is correct</li>
+                    <li>Go back to the previous page</li>
+                    <li>Visit our <a href="/" class="text-blue-600 hover:underline">homepage</a></li>
+                    <li>Use the search function to find what you're looking for</li>
+                    <li><a href="/contact.php" class="text-blue-600 hover:underline">Contact us</a> if you need help</li>
+                </ul>
+            </div>
+        <?php endif; ?>
+    </div>
+</section>
